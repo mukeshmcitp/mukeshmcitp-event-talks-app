@@ -1,0 +1,11 @@
+# Generated website file
+event_website.html
+
+# Source files for static site generation
+index.html.template
+style.css
+script.js
+generate-site.js
+
+# Node.js dependencies
+node_modules/

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Conference Day</title>
+    <style>body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background: #333;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+header p {
+    margin: 5px 0 0;
+    font-size: 1.1em;
+}
+
+main {
+    padding: 20px;
+    max-width: 1000px;
+    margin: 20px auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.schedule-header h2 {
+    color: #333;
+    font-size: 1.8em;
+    margin: 0;
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#categorySearch {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+    width: 200px;
+}
+
+#clearSearch {
+    padding: 10px 15px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.3s ease;
+}
+
+#clearSearch:hover {
+    background: #0056b3;
+}
+
+
+.talk {
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.talk h3 {
+    margin-top: 0;
+    color: #007bff;
+    font-size: 1.5em;
+}
+
+.talk-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.talk-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.talk-meta span strong {
+    color: #333;
+}
+
+.talk-description {
+    font-size: 1em;
+    color: #444;
+}
+
+.category-tag {
+    display: inline-block;
+    background: #e9ecef;
+    color: #495057;
+    padding: 4px 8px;
+    border-radius: 3px;
+    margin-right: 5px;
+    font-size: 0.85em;
+}
+
+.lunch-break {
+    background: #ffeeba;
+    color: #856404;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 0.9em;
+    margin-top: 30px;
+}</style>
+</head>
+<body>
+    <header>
+        <h1>Tech Conference Day</h1>
+        <p>A day of insightful talks on cutting-edge technologies.</p>
+    </header>
+
+    <main>
+        <section class="schedule-header">
+            <h2>Event Schedule</h2>
+            <div class="search-container">
+                <input type="text" id="categorySearch" placeholder="Search by category...">
+                <button id="clearSearch">Clear</button>
+            </div>
+        </section>
+
+        <section id="talks-schedule">
+            <!-- Talks will be dynamically inserted here by JavaScript -->
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Tech Conference. All rights reserved.</p>
+    </footer>
+
+    <script>const talksData = [
+  {
+    "title": "The Future of AI in Software Development",
+    "speakers": [
+      "Dr. Alice Wonderland"
+    ],
+    "category": [
+      "AI",
+      "Development",
+      "Future"
+    ],
+    "duration": "1 hour",
+    "description": "Explore how artificial intelligence is reshaping the landscape of software development, from automated code generation to intelligent testing.",
+    "startTime": "10:00 AM",
+    "endTime": "11:00 AM"
+  },
+  {
+    "title": "Containerization Best Practices with Kubernetes",
+    "speakers": [
+      "Bob The Builder",
+      "Charlie Chaplin"
+    ],
+    "category": [
+      "DevOps",
+      "Containers",
+      "Cloud"
+    ],
+    "duration": "1 hour",
+    "description": "Dive deep into the world of Kubernetes and learn best practices for deploying, managing, and scaling containerized applications.",
+    "startTime": "11:10 AM",
+    "endTime": "12:10 PM"
+  },
+  {
+    "title": "Serverless Architectures: A Deep Dive",
+    "speakers": [
+      "Eve Adams"
+    ],
+    "category": [
+      "Cloud",
+      "Serverless",
+      "Architecture"
+    ],
+    "duration": "1 hour",
+    "description": "Understand the benefits and challenges of serverless computing, and learn how to build robust and scalable applications without managing servers.",
+    "startTime": "12:20 PM",
+    "endTime": "01:20 PM"
+  },
+  {
+    "title": "Cybersecurity in a Connected World",
+    "speakers": [
+      "Grace Hopper"
+    ],
+    "category": [
+      "Security",
+      "Networking"
+    ],
+    "duration": "1 hour",
+    "description": "A comprehensive look at the evolving threats in cybersecurity and the strategies to protect our digital infrastructure.",
+    "startTime": "02:30 PM",
+    "endTime": "03:30 PM"
+  },
+  {
+    "title": "Web Performance Optimization for Modern Browsers",
+    "speakers": [
+      "Heidi Klum"
+    ],
+    "category": [
+      "Frontend",
+      "Web Development",
+      "Performance"
+    ],
+    "duration": "1 hour",
+    "description": "Learn techniques and tools to optimize web applications for speed and responsiveness across all major browsers.",
+    "startTime": "03:40 PM",
+    "endTime": "04:40 PM"
+  },
+  {
+    "title": "Blockchain Beyond Cryptocurrencies",
+    "speakers": [
+      "Ivan Ivanov"
+    ],
+    "category": [
+      "Blockchain",
+      "Finance",
+      "Innovation"
+    ],
+    "duration": "1 hour",
+    "description": "Discover the diverse applications of blockchain technology beyond digital currencies, from supply chain to digital identity.",
+    "startTime": "04:50 PM",
+    "endTime": "05:50 PM"
+  }
+];
+document.addEventListener('DOMContentLoaded', () => {
+    // talksData will be injected here by the Node.js script
+    const talks = talksData;
+
+    const talksSchedule = document.getElementById('talks-schedule');
+    const categorySearch = document.getElementById('categorySearch');
+    const clearSearchButton = document.getElementById('clearSearch');
+
+    const renderSchedule = (filteredTalks) => {
+        talksSchedule.innerHTML = ''; // Clear previous entries
+
+        filteredTalks.forEach((talk, index) => {
+            const talkElement = document.createElement('div');
+            talkElement.classList.add('talk');
+
+            const categoriesHtml = talk.category.map(cat => `<span class="category-tag">${cat}</span>`).join('');
+            const speakersHtml = talk.speakers.join(', ');
+
+            talkElement.innerHTML = `
+                <h3>${talk.title}</h3>
+                <div class="talk-meta">
+                    <span><strong>Time:</strong> ${talk.startTime} - ${talk.endTime}</span>
+                    <span><strong>Speakers:</strong> ${speakersHtml}</span>
+                    <span><strong>Categories:</strong> ${categoriesHtml}</span>
+                    <span><strong>Duration:</strong> ${talk.duration}</span>
+                </div>
+                <p class="talk-description">${talk.description}</p>
+            `;
+            talksSchedule.appendChild(talkElement);
+
+            // Insert lunch break after the 3rd talk (index 2, 0-based)
+            if (index === 2) {
+                const lunchBreakElement = document.createElement('div');
+                lunchBreakElement.classList.add('lunch-break');
+                lunchBreakElement.innerHTML = `
+                    <h3>Lunch Break</h3>
+                    <p>01:20 PM - 02:20 PM</p>
+                `;
+                talksSchedule.appendChild(lunchBreakElement);
+            }
+        });
+    };
+
+    renderSchedule(talks); // Initial render
+
+    categorySearch.addEventListener('input', (event) => {
+        const searchTerm = event.target.value.toLowerCase();
+        const filteredTalks = talks.filter(talk =>
+            talk.category.some(cat => cat.toLowerCase().includes(searchTerm))
+        );
+        renderSchedule(filteredTalks);
+    });
+
+    clearSearchButton.addEventListener('click', () => {
+        categorySearch.value = '';
+        renderSchedule(talks);
+    });
+});</script>
+</body>
+</html>
